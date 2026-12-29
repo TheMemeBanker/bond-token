@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$BOND — the BOND Desks token</title>
+<meta name="description" content="$BOND is the token of BOND Desks. Stake it on bonddesks.cash and collect a weekly $OTC coupon from a fixed 50M pool.">
+<link rel="icon" type="image/svg+xml" href="./favicon-bd.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-bd-32.png">
+<link rel="apple-touch-icon" href="./apple-touch-bd.png">
+<meta property="og:title" content="$BOND">
+<meta property="og:description" content="The BOND Desks token. Stake $BOND, collect $OTC, every week.">
+<meta property="og:image" content="https://bonddesks.cash/og-bd.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0e0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700;800&display=swap">
+<style>
+:root { --paper:#efeadf; --paper-2:#e6e0d2; --ink:#121210; --muted:#66625a; --hair:rgba(18,18,16,.15); --otc:#0b7a47; --inv-bg:#121210; --inv-fg:#efeadf; --inv-muted:#a39f94; color-scheme: light; }
+[data-theme="dark"] { --paper:#0e0e0d; --paper-2:#161614; --ink:#ece7da; --muted:#8f8b80; --hair:rgba(236,231,218,.12); --otc:#45e09a; --inv-bg:#ece7da; --inv-fg:#0e0e0d; --inv-muted:#5e5a52; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink); font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--otc); outline-offset: 2px; }
+.wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 28px; }
+.mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+.bd-coin { fill: var(--otc); }
+header { border-bottom: 2px solid var(--ink); }
+.hd { display: flex; align-items: center; gap: 12px; height: 64px; }
+.lockup { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+.lockup svg { width: 32px; height: 32px; color: var(--ink); }
+.lockup b { font-stretch: 125%; font-weight: 850; font-size: 18px; letter-spacing: .015em; }
+.theme { margin-left: auto; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.theme:hover { background: var(--paper-2); }
+.go { font-size: 13px; font-weight: 700; text-decoration: none; background: var(--ink); color: var(--paper); padding: 9px 16px; border-radius: 999px; }
+main { flex: 1; padding: 72px 0 40px; }
+.serial { display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.serial span { font-weight: 800; color: var(--paper); background: var(--ink); padding: 3px 7px 2px; letter-spacing: .08em; }
+h1 { margin-top: 22px; font-stretch: 125%; font-weight: 900; font-size: clamp(48px, 16vw, 200px); line-height: .85; letter-spacing: -.05em; }
+h1 i { font-style: normal; color: var(--otc); }
+.lede { margin-top: 26px; max-width: 52ch; font-size: 17px; color: var(--muted); }
+.lede b { color: var(--ink); font-weight: 650; }
+.ca { margin-top: 40px; border: 2px solid var(--ink); background: var(--paper-2); }
+.ca-hd { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 2px solid var(--ink); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.ca-st { display: flex; align-items: center; gap: 7px; }
+.ca-st i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); opacity: .5; }
+.ca-st.live i { background: var(--otc); opacity: 1; }
+.ca-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 18px; }
+.ca-row code { flex: 1 1 260px; min-width: 0; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+.ca-row code.soon { color: var(--muted); font-weight: 500; }
+.copy { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); cursor: pointer; }
+.copy:disabled { background: transparent; color: var(--muted); border-color: var(--hair); cursor: default; }
+.links { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid var(--hair); }
+.links a { padding: 14px 18px; font-size: 14px; font-weight: 700; text-decoration: none; border-left: 1px solid var(--hair); display: flex; justify-content: space-between; gap: 8px; }
+.links a:first-child { border-left: 0; }
+.links a:hover { background: var(--ink); color: var(--paper); }
+.links a[aria-disabled="true"] { color: var(--muted); opacity: .55; pointer-events: none; }
+.what { margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 2px solid var(--ink); }
+.what > div { padding: 24px 22px 0 0; }
+.what > div + div { padding-left: 22px; border-left: 1px solid var(--hair); }
+.what b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+.what p { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.cta-row { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.big { font-size: 15px; font-weight: 700; text-decoration: none; background: var(--ink); color: var(--paper); padding: 14px 22px; border-radius: 999px; }
+.cta-row span { font-size: 13px; color: var(--muted); }
+footer { background: var(--inv-bg); color: var(--inv-fg); padding: 26px 0; font-size: 12.5px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: var(--inv-muted); }
+footer a { color: var(--inv-fg); }
+@media (max-width: 640px) {
+  .wrap { padding: 0 18px; }
+  main { padding-top: 48px; }
+  .go { display: none; }
+  .sol { display: none; }
+  .links { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .links a:nth-child(3) { border-left: 0; }
+  .links a:nth-child(n+3) { border-top: 1px solid var(--hair); }
+  .what { grid-template-columns: 1fr; }
+  .what > div, .what > div + div { padding: 20px 0 0; border-left: 0; }
+  .what > div + div { border-top: 1px solid var(--hair); margin-top: 20px; }
+}
+</style>
+<script>try{var t=localStorage.getItem("bond-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="bd" viewBox="0 0 64 64"><rect x="4" y="4" width="11" height="56" fill="currentColor"/><rect x="49" y="4" width="11" height="56" fill="currentColor"/><circle cx="32" cy="40" r="15" fill="none" stroke="currentColor" stroke-width="10"/><circle class="bd-coin" cx="32" cy="40" r="5.5"/></symbol>
+</svg>
+<header><div class="wrap hd">
+  <a class="lockup" href="https://bonddesks.cash/"><svg aria-hidden="true"><use href="#bd"/></svg><b>BOND DESKS</b></a>
+  <button class="theme" id="themeBtn" type="button" aria-label="Toggle theme"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+  <a class="go" href="https://bonddesks.cash/#calculator">Price your coupon</a>
+</div></header>
+
+<main><div class="wrap">
+  <p class="serial mono"><span>BD-T</span>The BOND Desks token</p>
+  <h1>$BOND<i>.</i></h1>
+  <p class="lede">Stake <b>$BOND</b> on bonddesks.cash and collect a weekly <b>$OTC</b> coupon from a fixed 50,000,000 $OTC pool. Pick a maturity for a bigger coupon. Principal is never locked.</p>
+
+  <section class="ca" aria-label="Contract address">
+    <div class="ca-hd mono"><span>Contract address<span class="sol"> · Solana</span></span><span class="ca-st" id="caState"><i></i><span id="caStateT">launching soon</span></span></div>
+    <div class="ca-row"><code class="mono soon" id="ca">launching soon</code><button class="copy mono" id="copyBtn" type="button" disabled>Copy</button></div>
+    <nav class="links" aria-label="Token links">
+      <a id="lPump" href="#" aria-disabled="true" target="_blank" rel="noopener">Pump.fun <span>↗</span></a>
+      <a id="lDex" href="#" aria-disabled="true" target="_blank" rel="noopener">DexScreener <span>↗</span></a>
+      <a id="lScan" href="#" aria-disabled="true" target="_blank" rel="noopener">Solscan <span>↗</span></a>
+      <a href="https://bonddesks.cash/" target="_blank" rel="noopener">Bond Desks <span>↗</span></a>
+    </nav>
+  </section>
+
+  <section class="what" aria-label="What $BOND does">
+    <div><b class="mono">961,538</b><p>$OTC paid out every week, split across weighted $BOND stake.</p></div>
+    <div><b class="mono">1.00–2.00×</b><p>coupon weight, from on call up to the 12-month long bond.</p></div>
+    <div><b class="mono">0</b><p>lockups. Unstake anytime; early exit only forfeits the boost.</p></div>
+  </section>
+
+  <div class="cta-row"><a class="big" href="https://bonddesks.cash/#calculator">Price your coupon →</a><span>Estimates only. Nothing here is financial advice.</span></div>
+</div></main>
+
+<footer><div class="wrap"><span>$BOND · <a href="https://bonddesks.cash/">bonddesks.cash</a></span><span>Verify the pool on-chain at bonddesks.cash/#verify</span></div></footer>
+
+<script>
+/* Set the mint here once it's live; every link and the copy button wire up from this one value. */
+const BOND_CA = "";
+if (BOND_CA) {
+  const ca = document.getElementById("ca");
+  ca.textContent = BOND_CA; ca.classList.remove("soon");
+  document.getElementById("caState").classList.add("live");
+  document.getElementById("caStateT").textContent = "live";
+  const set = (id, url) => { const a = document.getElementById(id); a.href = url; a.removeAttribute("aria-disabled"); };
+  set("lPump", "https://pump.fun/coin/" + BOND_CA);
+  set("lDex", "https://dexscreener.com/solana/" + BOND_CA);
+  set("lScan", "https://solscan.io/token/" + BOND_CA);
+  const btn = document.getElementById("copyBtn"); btn.disabled = false;
+  btn.addEventListener("click", async () => { try { await navigator.clipboard.writeText(BOND_CA); btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1400); } catch (e) {} });
+}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const c = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", c);
+  try { localStorage.setItem("bond-theme", c); } catch (e) {}
+});
+</script>
+</body>
+</html>
